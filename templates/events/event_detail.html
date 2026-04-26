@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}{{ event.title }} - Campus Club Management{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2>{{ event.title }}</h2>
+                    <p class="text-muted">{{ event.club.name }}</p>
+                    <p>{{ event.description }}</p>
+                    
+                    <hr>
+                    
+                    <p><strong>Date & Time:</strong> {{ event.date|date:"F d, Y H:i" }}</p>
+                    <p><strong>Location:</strong> {{ event.location }}</p>
+                    <p><strong>Capacity:</strong> {{ event.participant_count }}/{{ event.max_participants }}</p>
+                    
+                    {% if event.is_full %}
+                        <div class="alert alert-warning">Event is full</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h5>Registered Participants</h5>
+                </div>
+                <div class="card-body">
+                    <p>{{ event.participant_count }} out of {{ event.max_participants }} spots filled</p>
+                    {% if event.participant_count > 0 %}
+                        <div class="progress">
+                            <div class="progress-bar" style="width: {{ event.participant_count|add:0|mul:100|div:event.max_participants }}%"></div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            {% if is_registered %}
+                <form method="post" action="{% url 'events:cancel' event.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger w-100">Cancel Registration</button>
+                </form>
+            {% else %}
+                {% if event.is_full %}
+                    <button class="btn btn-secondary w-100" disabled>Event Full</button>
+                {% else %}
+                    <form method="post" action="{% url 'events:register' event.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-primary w-100">Register for Event</button>
+                    </form>
+                {% endif %}
+            {% endif %}
+
+            {% if user == event.created_by %}
+                <a href="{% url 'events:edit' event.id %}" class="btn btn-secondary w-100 mt-2">Edit Event</a>
+                <a href="{% url 'events:participants' event.id %}" class="btn btn-secondary w-100 mt-2">View Participants</a>
+                <form method="post" action="{% url 'events:delete' event.id %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger w-100 mt-2" onclick="return confirm('Are you sure?')">Delete Event</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

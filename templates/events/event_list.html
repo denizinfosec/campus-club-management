@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Events - Campus Club Management{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2>Upcoming Events</h2>
+        </div>
+        <div class="col-md-4 text-end">
+            {% if user.is_club_manager %}
+                <a href="{% url 'events:create' %}" class="btn btn-primary">Create Event</a>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if events %}
+        <div class="row">
+            {% for event in events %}
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ event.title }}</h5>
+                            <p class="card-text">{{ event.description|truncatewords:20 }}</p>
+                            <p class="text-muted">
+                                <strong>Date:</strong> {{ event.date|date:"F d, Y H:i" }}<br>
+                                <strong>Location:</strong> {{ event.location }}<br>
+                                <strong>Club:</strong> {{ event.club.name }}<br>
+                                <strong>Participants:</strong> {{ event.participant_count }}/{{ event.max_participants }}
+                            </p>
+                            <a href="{% url 'events:detail' event.id %}" class="btn btn-sm btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            No upcoming events.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

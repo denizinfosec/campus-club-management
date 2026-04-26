@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Campus Club Management{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="container">
+        <h1 class="display-4 mb-4">Welcome to Campus Club Management</h1>
+        <p class="lead mb-4">Discover clubs, manage events, and connect with your community</p>
+        
+        {% if not user.is_authenticated %}
+            <a href="{% url 'users:login' %}" class="btn btn-light btn-lg me-2">Login</a>
+            <a href="{% url 'users:register' %}" class="btn btn-outline-light btn-lg">Register</a>
+        {% else %}
+            <a href="{% url 'clubs:list' %}" class="btn btn-light btn-lg me-2">Browse Clubs</a>
+            <a href="{% url 'events:list' %}" class="btn btn-outline-light btn-lg">View Events</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="row mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="card text-center">
+                <div class="card-body p-4">
+                    <h3 class="card-title">🏢 Clubs</h3>
+                    <p class="card-text">Join university clubs and connect with like-minded students.</p>
+                    <a href="{% url 'clubs:list' %}" class="btn btn-primary">Browse Clubs</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card text-center">
+                <div class="card-body p-4">
+                    <h3 class="card-title">📅 Events</h3>
+                    <p class="card-text">Discover and register for exciting campus events.</p>
+                    <a href="{% url 'events:list' %}" class="btn btn-primary">View Events</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card text-center">
+                <div class="card-body p-4">
+                    <h3 class="card-title">👥 Community</h3>
+                    <p class="card-text">Build your network and grow your campus experience.</p>
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'users:profile' %}" class="btn btn-primary">My Profile</a>
+                    {% else %}
+                        <a href="{% url 'users:register' %}" class="btn btn-primary">Join Now</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if user.is_club_manager %}
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <h2 class="mb-4">Club Manager Tools</h2>
+            <div class="alert alert-info">
+                <p>As a club manager, you have access to special features:</p>
+                <ul>
+                    <li><a href="{% url 'clubs:create' %}" class="link-primary">Create a new club</a> (requires admin approval)</li>
+                    <li><a href="{% url 'events:create' %}" class="link-primary">Create events</a> for your club</li>
+                    <li><a href="{% url 'clubs:manager_dashboard' %}" class="link-primary">Manage your clubs and events</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if user.is_admin_user %}
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <h2 class="mb-4">Admin Tools</h2>
+            <div class="alert alert-warning">
+                <p>As an admin, you have full access to the system:</p>
+                <ul>
+                    <li><a href="/admin/" class="link-warning">Admin Panel</a> - Manage users, clubs, and events</li>
+                    <li>Approve or reject club submissions</li>
+                    <li>Manage user roles and permissions</li>
+                    <li>View system statistics</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <h2 class="mb-4">Getting Started</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>For Students</h5>
+                    <ol>
+                        <li>Create an account</li>
+                        <li>Browse available clubs</li>
+                        <li>Join clubs that interest you</li>
+                        <li>Register for events</li>
+                    </ol>
+                </div>
+                <div class="col-md-6">
+                    <h5>For Club Managers</h5>
+                    <ol>
+                        <li>Request club manager role from admin</li>
+                        <li>Create your club</li>
+                        <li>Wait for admin approval</li>
+                        <li>Create events and manage members</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

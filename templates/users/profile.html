@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Profile - Campus Club Management{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-body p-4">
+                    <h2 class="card-title mb-4">My Profile</h2>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Username:</strong> {{ user.username }}</p>
+                            <p><strong>Email:</strong> {{ user.email }}</p>
+                            <p><strong>First Name:</strong> {{ user.first_name }}</p>
+                            <p><strong>Last Name:</strong> {{ user.last_name }}</p>
+                            <p><strong>Role:</strong> <span class="badge bg-primary">{{ user.get_role_display }}</span></p>
+                            <p><strong>Bio:</strong> {{ user.bio|default:"No bio added yet" }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Member Since:</strong> {{ user.date_joined|date:"F d, Y" }}</p>
+                            <p><strong>Last Login:</strong> {{ user.last_login|date:"F d, Y H:i" }}</p>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <a href="{% url 'users:edit_profile' %}" class="btn btn-primary">Edit Profile</a>
+                    <a href="{% url 'users:logout' %}" class="btn btn-danger">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
